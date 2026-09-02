@@ -5,11 +5,24 @@ const LPS={I:{sphere:20,mesh:5,down:10},II:{sphere:30,mesh:10,down:10},III:{sphe
 function go(t){$$('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+t));$$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='relatorio')report();if(t==='validacao')validate();scrollTo({top:0,behavior:'smooth'})}
 $$('.nav').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 function dims(){return{L:n($('L').value),W:n($('W').value),H:n($('H').value)}}
+function renderNgSourceGuide(){
+ const v=document.querySelector('input[name="ngSourceType"]:checked')?.value||'nbr';
+ const box=$('ngSourceGuide');
+ const data={
+  nbr:{title:'Fonte selecionada: ABNT NBR 5419-2 — Anexo F',steps:['Abra a edição vigente da NBR 5419-2.','Vá ao Anexo F, destinado aos valores/dados de Ng.','Localize a região da obra usando UF, município e, quando necessário, coordenadas.','Anote o Ng correspondente à localização.','Registre na plataforma o valor, a edição da norma e como a consulta foi feita.'],where:'O aluno precisa entender que o número não “nasce” na plataforma: ele vem da fonte normativa consultada.'},
+  inpe:{title:'Fonte selecionada: INPE',steps:['Acesse os dados abertos de Tempo e Clima do INPE.','Procure o conjunto “Raios - Descargas Atmosféricas (Ng)”.','Use a localização/grade disponível para identificar o dado correspondente.','Registre o valor consultado e a fonte.','Para projeto normativo, confronte o dado com a edição vigente da NBR 5419-2.'],where:'O INPE informa publicamente conjuntos de dados de descargas atmosféricas/Ng. Use-os como apoio técnico e didático.'},
+  teacher:{title:'Fonte selecionada: valor fornecido pelo docente',steps:['Confirme o valor fornecido para o cenário da atividade.','Registre a UF/município do exercício.','Digite o Ng exatamente como informado.','Na referência, escreva “Valor didático fornecido pelo docente”.','Não apresente esse valor como consulta normativa realizada pelo aluno.'],where:'Esta opção serve para exercícios em que o foco é aprender as etapas seguintes sem exigir a consulta completa do Anexo F.'}
+ };
+ const g=data[v];box.innerHTML=`<h3>${g.title}</h3><ol>${g.steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="where"><b>De onde vem a informação?</b> ${g.where}</div>`;
+}
+
 function recalc(){
+ renderNgSourceGuide();
  const d=dims(),P=2*(d.L+d.W);
  $('area').textContent=fmt(d.L*d.W,1)+' m²';$('perim').textContent=fmt(P,1)+' m';$('volume').textContent=fmt(d.L*d.W*d.H,1)+' m³';$('ngStat').textContent=$('ng').value?fmt(n($('ng').value),1):'—';
- $('localAssist').className='assist '+(n($('ng').value)>0&&$('ngSource').value.trim().length>5?'ok':'warn');
- $('localAssist').innerHTML=n($('ng').value)>0&&$('ngSource').value.trim().length>5?'<b>Etapa pronta.</b> Ng e fonte registrados.':'<b>Pendência:</b> informe o Ng e a fonte consultada.';
+ const localReady=n($('ng').value)>0&&$('ngSource').value.trim().length>5&&$('ngMethod').value.trim().length>=15;
+ $('localAssist').className='assist '+(localReady?'ok':'warn');
+ $('localAssist').innerHTML=localReady?'<b>Etapa pronta.</b> O aluno registrou localização, Ng, referência e método de obtenção.':'<b>Pendência:</b> informe o Ng, a referência exata e explique em pelo menos 15 caracteres como o valor foi obtido.';
  renderRisk();renderLps();capture();downs();separation();bep();earth();dps();validate();report();
 }
 function renderRisk(){
@@ -53,7 +66,7 @@ function dps(){
 }
 function requirements(){
  return [
-  ['local','Ng e fonte',n($('ng').value)>0&&$('ngSource').value.trim().length>5,'Informe Ng e sua fonte.'],
+  ['local','Ng, fonte e método',n($('ng').value)>0&&$('ngSource').value.trim().length>5&&$('ngMethod').value.trim().length>=15,'Informe Ng, referência exata e como o valor foi obtido.'],
   ['levantamento','Dimensões da edificação',dims().L>0&&dims().W>0&&dims().H>0,'Preencha L, W e H.'],
   ['risco','Conclusão de risco',$('riskText').value.trim().length>=30,'Escreva uma conclusão ≥ 30 caracteres.'],
   ['nivel','Classe justificada',!!$('lps').value&&$('lpsWhy').value.trim().length>=20,'Selecione a classe e justifique.'],
@@ -81,9 +94,9 @@ function report(){
  <h2>9. DPS</h2><p>${$('dpsMaker').value||'—'} ${$('dpsModel').value||''} • ${$('dpsType').value} • Uc=${$('uc').value||'—'} V • Up=${$('up').value||'—'} kV • In=${$('in').value||'—'} kA • Imax=${$('imax').value||'—'} kA • Iimp=${$('iimp').value||'—'} kA • Retaguarda=${$('backup').value||'—'} A.</p><p>Fonte: ${$('dpsSource').value||'—'}. Justificativa: ${$('dpsWhy').value||'—'}.</p>
  <h2>10. Situação final</h2><p>Progresso de preenchimento: ${$('pct').textContent}. Documento educacional para revisão do docente.</p>`;
 }
-function state(){let bep={};$$('[data-bep]').forEach(x=>bep[x.dataset.bep]=x.checked);let o={};$$('input,select,textarea').forEach(x=>{if(x.id)o[x.id]=x.type==='checkbox'?x.checked:x.value});return{schema:'SPDA-V2.1-GUIADO-PEI',savedAt:new Date().toISOString(),fields:o,bep,progress:$('pct').textContent}}
+function state(){let bep={};$$('[data-bep]').forEach(x=>bep[x.dataset.bep]=x.checked);let o={};$$('input,select,textarea').forEach(x=>{if(x.id)o[x.id]=x.type==='checkbox'?x.checked:x.value});return{schema:'SPDA-V2.2-NG-GUIADO-PEI',savedAt:new Date().toISOString(),fields:o,bep,ngSourceType:document.querySelector('input[name="ngSourceType"]:checked')?.value||'nbr',progress:$('pct').textContent}}
 function save(){localStorage.setItem(STORE,JSON.stringify(state()));alert('Projeto salvo neste navegador.')}
-function load(){try{let s=JSON.parse(localStorage.getItem(STORE)||'null');if(!s)return;Object.entries(s.fields||{}).forEach(([id,v])=>{if($(id))$(id).type==='checkbox'?$(id).checked=v:$(id).value=v});Object.entries(s.bep||{}).forEach(([k,v])=>{let x=document.querySelector(`[data-bep="${k}"]`);if(x)x.checked=v})}catch(e){}}
+function load(){try{let s=JSON.parse(localStorage.getItem(STORE)||'null');if(!s)return;Object.entries(s.fields||{}).forEach(([id,v])=>{if($(id))$(id).type==='checkbox'?$(id).checked=v:$(id).value=v});Object.entries(s.bep||{}).forEach(([k,v])=>{let x=document.querySelector(`[data-bep="${k}"]`);if(x)x.checked=v});if(s.ngSourceType){let r=document.querySelector(`input[name="ngSourceType"][value="${s.ngSourceType}"]`);if(r)r.checked=true}}catch(e){}}
 function exportJson(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(state(),null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download=($('code').value||'SPDA')+'_SPDA_V2_1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $$('input,select,textarea').forEach(x=>x.addEventListener(x.type==='checkbox'||x.tagName==='SELECT'?'change':'input',recalc));
 $('save').onclick=save;$('exportJson').onclick=exportJson;$('print').onclick=$('print2').onclick=()=>{report();go('relatorio');setTimeout(()=>print(),200)};

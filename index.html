@@ -55,13 +55,52 @@
   </div>
 
   <article class="panel">
+    <h2>1. Primeiro escolha de onde virá o Ng</h2>
+    <div class="source-cards" id="ngSources">
+      <label class="source-option preferred">
+        <input type="radio" name="ngSourceType" value="nbr" checked>
+        <span class="source-icon">NBR</span>
+        <span><b>ABNT NBR 5419-2 — Anexo F</b><small>Fonte normativa principal para o valor de Ng usado no projeto. O aluno deve consultar a edição vigente e registrar a referência.</small></span>
+      </label>
+      <label class="source-option">
+        <input type="radio" name="ngSourceType" value="inpe">
+        <span class="source-icon">INPE</span>
+        <span><b>INPE — Dados de descargas atmosféricas</b><small>Fonte pública de apoio geográfico/didático. O aluno pode consultar dados e mapas de Ng e depois registrar a fonte utilizada.</small></span>
+      </label>
+      <label class="source-option">
+        <input type="radio" name="ngSourceType" value="teacher">
+        <span class="source-icon">DOC</span>
+        <span><b>Valor fornecido pelo docente</b><small>Use somente quando o professor já tiver definido o Ng do exercício. O aluno ainda deve registrar que o valor foi fornecido para fins didáticos.</small></span>
+      </label>
+    </div>
+
+    <div id="ngSourceGuide" class="source-guide"></div>
+
+    <h2 class="topgap">2. Identifique a localização da obra</h2>
     <div class="form4">
       <label>UF<select id="uf"><option>AC</option><option>AM</option><option>RO</option><option>PA</option><option>MT</option><option>GO</option><option>DF</option><option>SP</option><option>MG</option><option>RJ</option><option>PR</option><option>SC</option><option>RS</option><option>Outro</option></select></label>
       <label>Município<input id="city" value="Rio Branco"></label>
       <label>Latitude<input id="lat" type="number" step="0.000001" value="-9.97499"></label>
       <label>Longitude<input id="lon" type="number" step="0.000001" value="-67.8243"></label>
-      <label>Ng adotado<input id="ng" type="number" step="0.1" placeholder="Ex.: valor conferido no Anexo F"></label>
-      <label class="span3">Fonte do Ng<input id="ngSource" placeholder="Ex.: ABNT NBR 5419-2:2026, Anexo F, tabela/mapa aplicável"></label>
+    </div>
+
+    <h2 class="topgap">3. Registre o valor encontrado</h2>
+    <div class="form4">
+      <label>Ng adotado<input id="ng" type="number" step="0.1" placeholder="Digite o valor obtido na fonte escolhida"></label>
+      <label>Unidade<input id="ngUnit" value="descargas/km²/ano" readonly></label>
+      <label class="span2">Referência exata usada<input id="ngSource" placeholder="Ex.: ABNT NBR 5419-2:2026, Anexo F, valor correspondente à localização"></label>
+      <label>Data da consulta<input id="ngDate" type="date"></label>
+      <label class="span3">Como você encontrou esse valor?<textarea id="ngMethod" rows="3" placeholder="Ex.: Localizei Rio Branco/AC no Anexo F, conferi a faixa/valor aplicável e registrei o Ng correspondente."></textarea></label>
+    </div>
+
+    <div class="ng-workflow">
+      <div><b>LOCALIZAÇÃO</b><span>UF + município + coordenadas</span></div>
+      <i>→</i>
+      <div><b>FONTE</b><span>NBR / INPE / docente</span></div>
+      <i>→</i>
+      <div><b>Ng</b><span>valor + unidade</span></div>
+      <i>→</i>
+      <div><b>REGISTRO</b><span>referência + data + método</span></div>
     </div>
     <div class="assist" id="localAssist"></div>
   </article>
