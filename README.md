@@ -1,4 +1,4 @@
-# Laboratório Digital SPDA V2.2 — versão guiada
+# Laboratório Digital SPDA V2.3 — versão guiada
 
 Esta versão foi redesenhada para **conduzir o aluno em cada card**, em vez de apenas apresentar campos.
 
@@ -69,7 +69,7 @@ Na Vercel:
 A plataforma é educacional. Não substitui o gerenciamento completo de risco da NBR 5419-2, a consulta às edições oficiais das normas, projeto executivo, inspeção, ensaios ou responsabilidade técnica.
 
 
-## Atualização V2.2 — Localização e Ng guiados
+## Atualização V2.3 — Localização e Ng guiados
 
 O módulo de Ng agora obriga o aluno a entender **de onde vem o valor** antes de digitá-lo.
 
@@ -92,3 +92,25 @@ O aluno registra:
 - descrição de como encontrou o valor.
 
 A etapa só fica completa quando Ng, fonte e método de obtenção estiverem registrados.
+
+
+## Atualização V2.3 — Distância de separação guiada
+
+A etapa de distância de separação deixou de apresentar apenas campos `ki`, `km`, `kc` e `l`.
+
+Agora a plataforma ensina:
+
+- **ki**: depende da classe do LPS selecionada;
+- **km**: depende do material/meio de isolamento;
+- **kc**: depende da distribuição da corrente de raio no sistema;
+- **l**: comprimento ao longo da captação/descida, do ponto analisado ao ponto de equipotencialização ou aterramento mais próximo.
+
+O aluno também precisa registrar:
+- meio de separação;
+- configuração da corrente;
+- ponto analisado;
+- fonte normativa dos coeficientes;
+- como o comprimento `l` foi medido;
+- observação técnica.
+
+A ferramenta apresenta um tutor dinâmico que informa o que ainda falta antes de liberar/interpretrar o cálculo.

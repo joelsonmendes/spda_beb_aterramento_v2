@@ -46,9 +46,23 @@ function downs(){
  const p=LPS[$('lps').value],P=2*(dims().L+dims().W);$('downP').textContent=fmt(P,1)+' m';if(!p){$('downE').textContent=$('downN').textContent='—';return}$('downE').textContent=p.down+' m';$('downN').textContent=Math.max(2,Math.ceil(P/p.down));
 }
 function separation(){
- const ki=n($('ki').value),km=n($('km').value),kc=n($('kc').value),l=n($('sepL').value),a=n($('sepAvailable').value),box=$('sepResult');
- if(!(ki>0&&km>0&&kc>0&&l>0)){box.className='assist warn';box.innerHTML='<b>Não calculado.</b> Informe ki, km, kc e l somente depois de obtê-los corretamente da norma.';return}
- const s=ki/km*kc*l;box.className='assist '+(a?(a>=s?'ok':'bad'):'warn');box.innerHTML=`<b>s = ${fmt(s,3)} m.</b> ${a?`Distância disponível = ${fmt(a,3)} m → ${a>=s?'condição geométrica favorável':'revisar solução'}.`:'Informe a distância disponível para comparar.'}`;
+ const ki=n($('ki').value),km=n($('km').value),kc=n($('kc').value),l=n($('sepL').value),a=n($('sepAvailable').value),box=$('sepResult'),tutor=$('sepTutor');
+ $('kiClass').textContent=$('lps').value?`Classe ${$('lps').value}`:'não definida — volte à etapa 04';
+ let tips=[];
+ if(!$('lps').value)tips.push('Defina primeiro a classe do LPS; kᵢ depende dessa decisão.');
+ if(!ki)tips.push('Consulte o valor de kᵢ correspondente à classe do LPS na referência normativa.');
+ if(!$('kmMedium').value)tips.push('Identifique o meio de separação antes de escolher kₘ.');
+ if(!km)tips.push('Consulte kₘ para o material/meio identificado.');
+ if(!$('kcContext').value)tips.push('Descreva como a corrente se distribui entre as descidas antes de escolher k_c.');
+ if(!kc)tips.push('Consulte ou determine k_c para a configuração real.');
+ if(!$('sepPoint').value.trim())tips.push('Identifique exatamente o ponto onde a distância s está sendo verificada.');
+ if(!l)tips.push('Meça l ao longo do caminho do SPDA até o ponto de equipotencialização/aterramento mais próximo.');
+ if(!$('sepSource').value.trim())tips.push('Registre a fonte normativa dos coeficientes.');
+ if(!$('sepLMethod').value.trim())tips.push('Explique como o comprimento l foi medido.');
+ tutor.innerHTML=`<h3>Tutor da distância de separação</h3>${tips.length?`<ol>${tips.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p><b>Dados de origem preenchidos.</b> Agora confira se os coeficientes realmente correspondem à geometria analisada antes de aceitar o resultado.</p>'}`;
+ if(!(ki>0&&km>0&&kc>0&&l>0)){box.className='assist warn';box.innerHTML='<b>Cálculo ainda não liberado.</b> A plataforma exige kᵢ, kₘ, k_c e l porque cada termo representa uma condição física diferente do projeto.';return}
+ const s=ki/km*kc*l;box.className='assist '+(a?(a>=s?'ok':'bad'):'warn');
+ box.innerHTML=`<b>s = (kᵢ/kₘ) × k_c × l = ${fmt(s,3)} m.</b><br>${a?`Distância disponível = ${fmt(a,3)} m → <b>${a>=s?'condição geométrica favorável':'distância insuficiente; revisar solução'}</b>.`:'Informe a distância física disponível para comparar.'}<br><small>Ponto analisado: ${$('sepPoint').value||'não identificado'}.</small>`;
 }
 function bep(){
  const items=$$('[data-bep]').filter(x=>x.checked).map(x=>x.dataset.bep),svg=$('bepSvg'),cx=380,cy=225,r=150;let s=`<rect x="315" y="190" width="130" height="70" rx="12" fill="#f58220"/><text x="380" y="222" text-anchor="middle" fill="white" font-size="26" font-weight="900">BEP</text><text x="380" y="244" text-anchor="middle" fill="white" font-size="12">equipotencialização</text>`;
@@ -72,6 +86,7 @@ function requirements(){
   ['nivel','Classe justificada',!!$('lps').value&&$('lpsWhy').value.trim().length>=20,'Selecione a classe e justifique.'],
   ['captacao','Método justificado',$('captureWhy').value.trim().length>=20,'Justifique o método de captação.'],
   ['descidas','Descidas especificadas',$('downConductor').value.trim().length>2&&$('downNotes').value.trim().length>5,'Informe condutor e observações.'],
+  ['separacao','Distância de separação orientada',(($('sepNote').value.trim().length>=10)||((n($('ki').value)>0&&n($('km').value)>0&&n($('kc').value)>0&&n($('sepL').value)>0)&&$('sepSource').value.trim().length>5&&$('sepPoint').value.trim().length>3)),'Calcule com origem documentada ou registre tecnicamente a pendência.'],
   ['bep','BEP documentado',$$('[data-bep]').filter(x=>x.checked).length>=3&&$('bepNotes').value.trim().length>5,'Marque elementos e registre observações.'],
   ['terra','Aterramento documentado',n($('rho').value)>0&&n($('rodN').value)>0,'Informe solo/eletrodos.'],
   ['dps','DPS documentado',$('dpsMaker').value.trim()&&$('dpsModel').value.trim()&&$('dpsSource').value.trim()&&$('dpsWhy').value.trim().length>=20,'Complete fabricante, modelo, fonte e justificativa.']
@@ -88,13 +103,13 @@ function report(){
  <h2>3. Nível de proteção</h2><p>Classe ${$('lps').value||'—'} • Origem: ${$('lpsOrigin').value} • ${$('lpsWhy').value||'Sem justificativa.'}</p>
  <h2>4. Captação</h2><p>Método: ${$('capture').value}. ${$('captureWhy').value||'Sem justificativa.'}</p>
  <h2>5. Descidas</h2><p>Estimativa preliminar: ${s}. Condutor: ${$('downConductor').value||'—'}. Observações: ${$('downNotes').value||'—'}.</p>
- <h2>6. Distância de separação</h2><p>${$('sepResult').textContent}</p>
+ <h2>6. Distância de separação</h2><p><b>Ponto analisado:</b> ${$('sepPoint').value||'—'} • <b>Meio:</b> ${$('kmMedium').value||'—'} • <b>Distribuição:</b> ${$('kcContext').value||'—'}.</p><p>kᵢ=${$('ki').value||'—'}; kₘ=${$('km').value||'—'}; k_c=${$('kc').value||'—'}; l=${$('sepL').value||'—'} m. Fonte: ${$('sepSource').value||'—'}.</p><p>${$('sepResult').textContent}</p><p>${$('sepNote').value||''}</p>
  <h2>7. BEP</h2><p>Elementos: ${$$('[data-bep]').filter(x=>x.checked).map(x=>x.dataset.bep).join(', ')}. ${$('bepNotes').value||''}</p>
  <h2>8. Aterramento</h2><div class="calc">R₁ ≈ ${fmt(e.R)} Ω • Associação didática ≈ ${fmt(e.Req)} Ω • ρ=${fmt(e.rho)} Ω·m • ${e.N} hastes de ${fmt(e.L,1)} m.</div><p>Fonte de ρ: ${$('rhoSource').value}.</p>
  <h2>9. DPS</h2><p>${$('dpsMaker').value||'—'} ${$('dpsModel').value||''} • ${$('dpsType').value} • Uc=${$('uc').value||'—'} V • Up=${$('up').value||'—'} kV • In=${$('in').value||'—'} kA • Imax=${$('imax').value||'—'} kA • Iimp=${$('iimp').value||'—'} kA • Retaguarda=${$('backup').value||'—'} A.</p><p>Fonte: ${$('dpsSource').value||'—'}. Justificativa: ${$('dpsWhy').value||'—'}.</p>
  <h2>10. Situação final</h2><p>Progresso de preenchimento: ${$('pct').textContent}. Documento educacional para revisão do docente.</p>`;
 }
-function state(){let bep={};$$('[data-bep]').forEach(x=>bep[x.dataset.bep]=x.checked);let o={};$$('input,select,textarea').forEach(x=>{if(x.id)o[x.id]=x.type==='checkbox'?x.checked:x.value});return{schema:'SPDA-V2.2-NG-GUIADO-PEI',savedAt:new Date().toISOString(),fields:o,bep,ngSourceType:document.querySelector('input[name="ngSourceType"]:checked')?.value||'nbr',progress:$('pct').textContent}}
+function state(){let bep={};$$('[data-bep]').forEach(x=>bep[x.dataset.bep]=x.checked);let o={};$$('input,select,textarea').forEach(x=>{if(x.id)o[x.id]=x.type==='checkbox'?x.checked:x.value});return{schema:'SPDA-V2.3-DISTANCIA-GUIADA-PEI',savedAt:new Date().toISOString(),fields:o,bep,ngSourceType:document.querySelector('input[name="ngSourceType"]:checked')?.value||'nbr',progress:$('pct').textContent}}
 function save(){localStorage.setItem(STORE,JSON.stringify(state()));alert('Projeto salvo neste navegador.')}
 function load(){try{let s=JSON.parse(localStorage.getItem(STORE)||'null');if(!s)return;Object.entries(s.fields||{}).forEach(([id,v])=>{if($(id))$(id).type==='checkbox'?$(id).checked=v:$(id).value=v});Object.entries(s.bep||{}).forEach(([k,v])=>{let x=document.querySelector(`[data-bep="${k}"]`);if(x)x.checked=v});if(s.ngSourceType){let r=document.querySelector(`input[name="ngSourceType"][value="${s.ngSourceType}"]`);if(r)r.checked=true}}catch(e){}}
 function exportJson(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(state(),null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download=($('code').value||'SPDA')+'_SPDA_V2_1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
