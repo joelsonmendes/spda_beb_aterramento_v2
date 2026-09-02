@@ -1,40 +1,69 @@
-# Laboratório Digital SPDA V2 — GitHub / Vercel
+# Laboratório Digital SPDA V2.1 — versão guiada
 
-Plataforma didática completa para Curso Técnico em Eletrotécnica.
+Esta versão foi redesenhada para **conduzir o aluno em cada card**, em vez de apenas apresentar campos.
 
-## Fluxo
-Localização + Ng → levantamento → risco orientado → nível/LPS → captação/descidas → distância de separação → BEP → aterramento → DPS energia → DPS sinal/dados → inspeção → caderno técnico → validação.
+## Padrão didático de cada etapa
 
-## Destaques da V2
-- seleção UF/município e coordenadas;
-- Rio Branco/AC possui um valor-semente atual para demonstração (Ng 14), que deve ser conferido no exemplar oficial;
-- importação de tabela Ng autorizada em CSV/TXT/JSON (lon;lat;Ng);
-- distinção explícita entre dado INPE didático/geográfico e Ng normativo da NBR 5419-2:2026;
-- análise de risco orientada sem criar score fictício;
-- simulador de malha e esfera rolante;
-- calculadora de distância de separação com ki/km/kc/l informados pelo aluno;
-- BEP interativo;
-- haste + influência mútua + mini laboratório Wenner;
-- comparador de três DPS com Uc, Up, In, Imax, Iimp, retaguarda, SCCR e fonte;
-- DPS para Ethernet, RS-485, CFTV, telefonia, sensores e coaxial;
-- checklist de inspeção;
-- progresso/validação final;
-- JSON preparado para futura importação no PEI;
-- PDF via impressão do navegador e CSV de materiais.
+Cada módulo apresenta seis cards fixos:
 
-## Ng e NBR 5419-2:2026
-A plataforma não reproduz a tabela completa protegida por direitos autorais. Para análise normativa, confirme o Ng no Anexo F da edição vigente. O INPE disponibiliza um conjunto de dados Ng em grade 0,25° × 0,25°, útil como recurso geográfico/didático.
+1. **O que é / Conceito**
+2. **O que o aluno deve inserir**
+3. **Como obter a informação / Fonte**
+4. **Exemplo preenchido**
+5. **Por que a informação importa**
+6. **Critério para avançar**
 
-## Limites
-Não substitui cálculo completo de risco, consulta à norma, projeto executivo, inspeção, ensaios, catálogos reais ou responsabilidade técnica.
+O objetivo é fazer o aluno entender o dado antes de digitá-lo.
 
-## GitHub / Vercel
-Envie `index.html`, `vercel.json` e `package.json`. Na Vercel use Framework Preset **Other**, sem build command. Também funciona no GitHub Pages.
+## Identidade visual
 
-## Fontes públicas
-- ABNT Catálogo: https://www.abntcatalogo.com.br/
-- INPE Dados Abertos / Tempo e Clima: https://www.gov.br/inpe/pt-br/acesso-a-informacao/dados-abertos/tempo-e-clima
-- BIG/INPE — Densidade de Descargas Atmosféricas: https://data.inpe.br/geonetwork/
-- ELAT/INPE: https://www.gov.br/inpe/pt-br/area-conhecimento/posgraduacao/cst/laboratorios/laboratorio-de-eletricidade-atmosferica-elat
+Foi inserida a **logo SENAI Hub — Inovação e Tecnologia** no cabeçalho e no rodapé.
 
-Versão 2.0 — setembro/2026.
+## Módulos
+
+- Localização + Ng
+- Levantamento da edificação
+- Análise orientada de risco
+- Nível de proteção
+- Captação
+- Descidas
+- Distância de separação
+- BEP
+- Aterramento
+- DPS
+- Validação final
+- Caderno Técnico
+
+## Recursos
+
+- Progresso automático
+- Cards de orientação
+- Alertas de pendência
+- Planta SVG da malha
+- Diagrama SVG do BEP
+- Visualização de hastes
+- Fórmula de haste vertical
+- Triagem de DPS
+- Exportação JSON
+- Salvamento local
+- Caderno técnico por impressão/PDF
+- Estrutura JSON preparada para integração futura ao PEI Alunos
+
+## GitHub + Vercel
+
+Envie:
+- index.html
+- styles.css
+- app.js
+- assets/senai-hub-logo.webp
+- README.md
+- vercel.json
+
+Na Vercel:
+- Framework: Other
+- Build Command: vazio
+- Output Directory: vazio
+
+## Observação
+
+A plataforma é educacional. Não substitui o gerenciamento completo de risco da NBR 5419-2, a consulta às edições oficiais das normas, projeto executivo, inspeção, ensaios ou responsabilidade técnica.
