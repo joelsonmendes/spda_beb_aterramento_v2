@@ -1,116 +1,26 @@
-# Laboratório Digital SPDA V2.3 — versão guiada
+# Laboratório Digital SPDA · Engenharia
 
-Esta versão foi redesenhada para **conduzir o aluno em cada card**, em vez de apenas apresentar campos.
+Laboratório educacional SENAI Hub para SPDA, BEP, aterramento e DPS. Extraia todo o ZIP e abra `index.html` no navegador. O laboratório funciona offline a partir dos arquivos extraídos. Para hospedagem estática, publique a pasta completa, sem comando de build.
 
-## Padrão didático de cada etapa
+## Roteiro de uso
 
-Cada módulo apresenta seis cards fixos:
+1. Registre geometria, localização e origem de Ng. Na aba Risco, informe Cᴅ e sua referência. A área de exposição equivalente Aᴅ e a frequência Nᴅ são calculadas em tempo real. Compare R e Rₜ do mesmo cenário, obtidos em análise externa.
+2. Selecione uma classe de proteção documentada. Explore a malha preliminar e o corte de esfera rolante entre dois captores de mesma altura. Varie o vão, a altura das pontas e a do obstáculo.
+3. Em BEP, marque os elementos aplicáveis ao cenário e descreva o tratamento de cada interface. O desenho representa relações de equipotencialização para discussão.
+4. Em Aterramento, registre leituras Wenner com espaçamento, profundidade e resistência. Compare ρₐ para diferentes espaçamentos. Adote uma leitura quando o cenário justificar a aproximação por solo homogêneo. Ajuste número, comprimento, diâmetro e espaçamento das hastes. Compare a resistência da associação e as parcelas de corrente. Registre a resistência medida e as condições do ensaio.
+5. Complete a triagem documental do DPS e abra o Caderno Técnico. Use **Salvar** para guardar os dados no armazenamento local do navegador, **Exportar JSON** para gerar o arquivo de dados, ou **Gerar PDF** para abrir o diálogo de impressão. Dados e imagens são locais. Mover a pasta ou mudar o navegador pode alterar o acesso aos registros locais.
 
-1. **O que é / Conceito**
-2. **O que o aluno deve inserir**
-3. **Como obter a informação / Fonte**
-4. **Exemplo preenchido**
-5. **Por que a informação importa**
-6. **Critério para avançar**
+## Modelos e limites
 
-O objetivo é fazer o aluno entender o dado antes de digitá-lo.
+- Exposição direta: Aᴅ = L·W + 6H(L + W) + 9πH² e Nᴅ = Ng·Aᴅ·Cᴅ·10⁻⁶. Edificação retangular idealizada, com altura uniforme e terreno plano. Inclui apenas a contribuição geométrica de descargas diretas.
+- Esfera: p = r − √[r² − (vão/2)²]. Verifica um obstáculo no centro do vão em corte bidimensional. Folga positiva significa que o obstáculo está abaixo do arco nesse corte.
+- Wenner: ρₐ = 4πaR/[1 + 2a/√(a² + 4b²) − a/√(a² + b²)]. Leitura aparente em Ω·m, com correção geométrica para profundidade b no modelo de eletrodos pontuais. Para b = 0, recupera 2πaR. As leituras predefinidas são exemplos.
+- Haste isolada: R₁ = ρ/(2πL)·[ln(8L/d) − 1], com diâmetro d, topo ao nível do solo e haste delgada.
+- Hastes em linha: o termo mútuo a uma distância D é ρ/(4πL²) vezes a integral de (2L − u)/√(D² + u²), para 0 ≤ u ≤ 2L. A integral combina potencial direto e potencial de imagem para densidades de corrente uniformes em cada haste. O sistema linear resolve as correntes para V = 1 V em cada haste, e Rₑq = 1/ΣI. A aproximação pressupõe hastes idênticas e solo homogêneo isotrópico. Os limites L ≥ 20d e s ≥ máx(10d, L/10) são restrições do simulador. O modelo omite condutor enterrado, estratificação, resposta impulsiva e passo/toque.
+- As etapas de risco, captação, separação, equipotencialização e DPS incluem registro e verificações parciais. O progresso mede o preenchimento. O aplicativo é educacional e não substitui projeto executivo, capacitação presencial obrigatória, inspeção, ensaios ou validação de segurança em campo.
 
-## Identidade visual
+## Referências técnicas
 
-Foi inserida a **logo SENAI Hub — Inovação e Tecnologia** no cabeçalho e no rodapé.
-
-## Módulos
-
-- Localização + Ng
-- Levantamento da edificação
-- Análise orientada de risco
-- Nível de proteção
-- Captação
-- Descidas
-- Distância de separação
-- BEP
-- Aterramento
-- DPS
-- Validação final
-- Caderno Técnico
-
-## Recursos
-
-- Progresso automático
-- Cards de orientação
-- Alertas de pendência
-- Planta SVG da malha
-- Diagrama SVG do BEP
-- Visualização de hastes
-- Fórmula de haste vertical
-- Triagem de DPS
-- Exportação JSON
-- Salvamento local
-- Caderno técnico por impressão/PDF
-- Estrutura JSON preparada para integração futura ao PEI Alunos
-
-## GitHub + Vercel
-
-Envie:
-- index.html
-- styles.css
-- app.js
-- assets/senai-hub-logo.webp
-- README.md
-- vercel.json
-
-Na Vercel:
-- Framework: Other
-- Build Command: vazio
-- Output Directory: vazio
-
-## Observação
-
-A plataforma é educacional. Não substitui o gerenciamento completo de risco da NBR 5419-2, a consulta às edições oficiais das normas, projeto executivo, inspeção, ensaios ou responsabilidade técnica.
-
-
-## Atualização V2.3 — Localização e Ng guiados
-
-O módulo de Ng agora obriga o aluno a entender **de onde vem o valor** antes de digitá-lo.
-
-A tela oferece três origens:
-- ABNT NBR 5419-2 — Anexo F (fonte normativa principal);
-- INPE — dados públicos de descargas atmosféricas (apoio geográfico/didático);
-- valor didático fornecido pelo docente.
-
-Para cada fonte a plataforma mostra um passo a passo de consulta.
-
-O aluno registra:
-- UF;
-- município;
-- latitude;
-- longitude;
-- Ng;
-- unidade;
-- referência exata;
-- data da consulta;
-- descrição de como encontrou o valor.
-
-A etapa só fica completa quando Ng, fonte e método de obtenção estiverem registrados.
-
-
-## Atualização V2.3 — Distância de separação guiada
-
-A etapa de distância de separação deixou de apresentar apenas campos `ki`, `km`, `kc` e `l`.
-
-Agora a plataforma ensina:
-
-- **ki**: depende da classe do LPS selecionada;
-- **km**: depende do material/meio de isolamento;
-- **kc**: depende da distribuição da corrente de raio no sistema;
-- **l**: comprimento ao longo da captação/descida, do ponto analisado ao ponto de equipotencialização ou aterramento mais próximo.
-
-O aluno também precisa registrar:
-- meio de separação;
-- configuração da corrente;
-- ponto analisado;
-- fonte normativa dos coeficientes;
-- como o comprimento `l` foi medido;
-- observação técnica.
-
-A ferramenta apresenta um tutor dinâmico que informa o que ainda falta antes de liberar/interpretrar o cálculo.
+- [Catálogo ABNT](https://www.abntcatalogo.com.br/) · ABNT NBR 5419 partes 1 a 4, edições 2026, versões corrigidas. Consulte a edição aplicável e as condições particulares do projeto.
+- IEEE Std 81-2012, seções 7.2.3 e 7.3.2, como referência das equações Wenner e de haste isolada.
+- As quatro imagens WebP são esquemas técnicos produzidos para este laboratório, sem escala de instalação.

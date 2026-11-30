@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#005ca9">
-<title>Laboratório SPDA • BEP • Aterramento • DPS — V2.1 Guiada</title>
+<title>Laboratório SPDA • BEP • Aterramento • DPS — Laboratório de Engenharia</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
   </div>
 </header>
 
-<div class="warning"><b>Uso educacional simplificado.</b> A ferramenta ensina o processo de projeto e registra decisões, mas não substitui a análise completa da NBR 5419, a NBR 5410, projeto executivo, inspeção, medições ou responsabilidade técnica.</div>
+<div class="warning"><b>Laboratório educacional.</b> A ferramenta ensina o processo de projeto e registra decisões, mas não substitui a análise completa da NBR 5419, a NBR 5410, projeto executivo, capacitação presencial obrigatória, inspeção, ensaios e validação de segurança em campo.</div>
 
 <div class="shell">
 <aside>
@@ -36,7 +36,7 @@
     <button class="nav" data-tab="bep">08 BEP</button>
     <button class="nav" data-tab="terra">09 Aterramento</button>
     <button class="nav" data-tab="dps">10 DPS</button>
-    <button class="nav" data-tab="validacao">11 Validação</button>
+    <button class="nav" data-tab="validacao">11 Revisão técnica</button>
     <button class="nav" data-tab="relatorio">12 Caderno Técnico</button>
   </nav>
 </aside>
@@ -48,8 +48,8 @@
   <div class="guide-grid">
     <article class="guide concept"><b>O QUE É?</b><h3>Ng</h3><p>Densidade média anual de descargas atmosféricas para o solo, expressa em descargas/km²/ano.</p></article>
     <article class="guide input"><b>O QUE VOCÊ DEVE INSERIR?</b><p>UF, município, coordenadas, valor de Ng e a fonte usada.</p></article>
-    <article class="guide source"><b>COMO OBTER?</b><p>Consulte o Anexo F da edição vigente da NBR 5419-2 e registre a fonte. Dados do INPE podem ser usados para apoio didático/geográfico.</p></article>
-    <article class="guide example"><b>EXEMPLO</b><p>Rio Branco/AC → registre o Ng adotado, as coordenadas e “NBR 5419-2:2026, Anexo F” como fonte, após conferir a norma.</p></article>
+    <article class="guide source"><b>COMO OBTER?</b><p>Consulte o referência oficial indicada na edição aplicável da ABNT NBR 5419-2 e registre a fonte. Dados do INPE podem ser usados para apoio didático/geográfico.</p></article>
+    <article class="guide example"><b>EXEMPLO</b><p>Rio Branco/AC → registre o Ng adotado, as coordenadas e “NBR 5419-2:2026” como fonte, após conferir a norma.</p></article>
     <article class="guide why"><b>POR QUE IMPORTA?</b><p>Ng participa da análise de risco. Quanto maior a incidência, maior pode ser a frequência esperada de eventos.</p></article>
     <article class="guide next"><b>PARA AVANÇAR</b><p>Você precisa informar um Ng maior que zero e escrever a fonte utilizada.</p></article>
   </div>
@@ -60,7 +60,7 @@
       <label class="source-option preferred">
         <input type="radio" name="ngSourceType" value="nbr" checked>
         <span class="source-icon">NBR</span>
-        <span><b>ABNT NBR 5419-2 — Anexo F</b><small>Fonte normativa principal para o valor de Ng usado no projeto. O aluno deve consultar a edição vigente e registrar a referência.</small></span>
+        <span><b>ABNT NBR 5419-2 — referência oficial</b><small>Fonte normativa principal para o valor de Ng usado no projeto. O aluno deve consultar a edição vigente e registrar a referência.</small></span>
       </label>
       <label class="source-option">
         <input type="radio" name="ngSourceType" value="inpe">
@@ -88,9 +88,9 @@
     <div class="form4">
       <label>Ng adotado<input id="ng" type="number" step="0.1" placeholder="Digite o valor obtido na fonte escolhida"></label>
       <label>Unidade<input id="ngUnit" value="descargas/km²/ano" readonly></label>
-      <label class="span2">Referência exata usada<input id="ngSource" placeholder="Ex.: ABNT NBR 5419-2:2026, Anexo F, valor correspondente à localização"></label>
+      <label class="span2">Referência exata usada<input id="ngSource" placeholder="Ex.: ABNT NBR 5419-2:2026, valor correspondente à localização"></label>
       <label>Data da consulta<input id="ngDate" type="date"></label>
-      <label class="span3">Como você encontrou esse valor?<textarea id="ngMethod" rows="3" placeholder="Ex.: Localizei Rio Branco/AC no Anexo F, conferi a faixa/valor aplicável e registrei o Ng correspondente."></textarea></label>
+      <label class="span3">Como você encontrou esse valor?<textarea id="ngMethod" rows="3" placeholder="Ex.: Localizei Rio Branco/AC na referência consultada, conferi a faixa/valor aplicável e registrei o Ng correspondente."></textarea></label>
     </div>
 
     <div class="ng-workflow">
@@ -155,13 +155,24 @@
     <article class="guide next"><b>PARA AVANÇAR</b><p>Escreva uma conclusão com pelo menos 30 caracteres explicando os principais fatores.</p></article>
   </div>
   <article class="panel">
+    <h2>Exposição a descargas diretas</h2>
+    <p>Modelo geométrico para edificação retangular de altura uniforme sobre terreno plano. Registre o fator de localização a partir da referência aplicável.</p>
+    <div class="grid2">
+      <div><label>Fator de localização Cᴅ<input id="exposureCd" type="number" min="0" step="any"></label>
+      <label>Origem de Cᴅ<input id="exposureSource" placeholder="Referência e condição do entorno"></label>
+      <div class="formula">Aᴅ = L × W + 6H(L + W) + 9πH²<br>Nᴅ = Ng × Aᴅ × Cᴅ × 10⁻⁶</div>
+      <output id="exposureResult" class="assist" aria-live="polite"></output></div>
+      <figure class="technical"><img src="assets/exposicao.webp" alt="Planta retangular cercada por faixa de largura 3H e cantos arredondados"><figcaption>Área de exposição equivalente Aᴅ em planta. A faixa ilustrada tem largura 3H.</figcaption></figure>
+    </div>
+    <h2>Registro da análise de risco</h2>
+    <p>Insira R e Rₜ provenientes do mesmo cenário e critério da análise externa. Nᴅ representa eventos por ano, enquanto R depende também da probabilidade de dano e das consequências.</p>
     <div id="riskFactors" class="risk"></div>
     <div class="formula">R ≤ R<sub>T</sub></div>
     <label>Conclusão do aluno<textarea id="riskText" rows="5" placeholder="Ex.: A edificação possui linha de energia e telecom, ocupação regular e equipamentos sensíveis..."></textarea></label>
     <div class="form3 topgap">
       <label>R calculado (opcional)<input id="riskR" type="number" step="any"></label>
       <label>RT aplicável (opcional)<input id="riskRT" type="number" step="any"></label>
-      <label>Resultado<select id="riskDecision"><option value="">Não informado</option><option>R ≤ RT</option><option>R > RT — medidas necessárias</option></select></label>
+      <label>Comparação automática<output id="riskComparison" class="assist">Aguardando R e Rₜ.</output></label>
     </div>
   </article>
 </section>
@@ -208,6 +219,23 @@
       </div>
     </div>
     <div class="svgbox"><svg id="roofSvg" viewBox="0 0 900 500"></svg></div>
+  </article>
+  <article class="panel">
+    <h2>Esfera rolante entre dois captores</h2>
+    <div class="grid2">
+      <div>
+        <p>Corte vertical idealizado com pontas na mesma altura. O ponto analisado fica no centro do vão.</p>
+        <div class="form3">
+          <label>Vão entre pontas (m)<input id="sphereSpan" type="number" value="12" min="0" step="any"></label>
+          <label>Altura das pontas (m)<input id="sphereTip" type="number" value="2" min="0" step="any"></label>
+          <label>Altura do obstáculo (m)<input id="sphereObject" type="number" value="1.4" min="0" step="any"></label>
+        </div>
+        <div class="formula">Penetração p = r − √[r² − (vão/2)²]</div>
+        <output class="assist" id="sphereResult" aria-live="polite"></output>
+        <p>Alturas medidas em relação à cobertura. A verificação deste corte não substitui a análise tridimensional da estrutura.</p>
+      </div>
+      <div class="svgbox"><svg id="sphereSvg" viewBox="0 0 720 320" role="img" aria-label="Corte da esfera entre os dois captores"></svg></div>
+    </div>
   </article>
 </section>
 
@@ -322,7 +350,7 @@
     <article class="guide source"><b>CUIDADO</b><p>Equipotencializar não significa interligar fases, neutro e PE indiscriminadamente.</p></article>
     <article class="guide example"><b>EXEMPLO</b><p>SPDA + PE + QGBT + estrutura metálica + DPS → todos avaliados em relação ao BEP.</p></article>
     <article class="guide why"><b>POR QUE IMPORTA?</b><p>Diferenças de potencial podem causar centelhamento e tensões perigosas.</p></article>
-    <article class="guide next"><b>PARA AVANÇAR</b><p>Marque pelo menos três elementos e registre uma observação.</p></article>
+    <article class="guide next"><b>PARA AVANÇAR</b><p>Marque os elementos aplicáveis e registre o critério de ligação ou interface para o cenário.</p></article>
   </div>
   <article class="panel grid2">
     <div>
@@ -337,7 +365,8 @@
       </div>
       <label>Observações<textarea id="bepNotes" rows="5"></textarea></label>
     </div>
-    <div class="svgbox"><svg id="bepSvg" viewBox="0 0 760 450"></svg></div>
+    <div><div class="svgbox"><svg id="bepSvg" viewBox="0 0 760 450" role="img" aria-label="Esquema dos elementos marcados para análise de equipotencialização"></svg></div>
+    <figure class="technical"><img src="assets/bep.webp" alt="Barra equipotencial em cobre instalada em isoladores com três condutores identificados"><figcaption>Vista didática de uma barra equipotencial. O esquema acima indica elementos a avaliar. DPS e linhas de telecomunicações exigem tratamento conforme sua interface e o projeto.</figcaption></figure></div>
   </article>
 </section>
 
@@ -351,21 +380,47 @@
     <article class="guide why"><b>CUIDADO</b><p>Não use “atingir X Ω” como único objetivo. Considere geometria, continuidade, equipotencialização e passo/toque.</p></article>
     <article class="guide next"><b>PARA AVANÇAR</b><p>Informe a fonte da resistividade e revise a influência entre hastes.</p></article>
   </div>
+  <article class="panel">
+    <h2>Ensaio Wenner · quatro eletrodos</h2>
+    <div class="grid2">
+      <div>
+        <p>Registre cada leitura R = V/I com o espaçamento a e a profundidade b dos eletrodos auxiliares.</p>
+        <div class="form3">
+          <label>a (m)<input id="wennerA" type="number" min="0.01" step="any" value="2"></label>
+          <label>b (m)<input id="wennerB" type="number" min="0" step="any" value="0.1"></label>
+          <label>R (Ω)<input id="wennerR" type="number" min="0.001" step="any" value="8"></label>
+        </div>
+        <div class="formula">ρₐ = 4πaR / [1 + 2a/√(a² + 4b²) − a/√(a² + b²)]</div>
+        <output id="wennerResult" class="assist" aria-live="polite"></output>
+        <button class="btn topgap" id="addWenner">Registrar ponto</button>
+        <button class="btn ghost topgap" id="adoptWenner">Adotar leitura no modelo</button>
+      </div>
+      <figure class="technical"><img src="assets/wenner.webp" alt="Terrômetro de quatro terminais ligado a quatro eletrodos, com corrente nos externos e potencial nos internos"><figcaption>Os eletrodos externos injetam corrente. Os internos medem a diferença de potencial.</figcaption></figure>
+    </div>
+    <div id="wennerSeries"></div>
+  </article>
   <article class="panel grid2">
     <div>
       <div class="form3">
         <label>ρ (Ω·m)<input id="rho" type="number" value="100"></label>
         <label>L haste (m)<input id="rodL" type="number" value="2.4" step="0.1"></label>
         <label>d haste (mm)<input id="rodD" type="number" value="16"></label>
-        <label>Nº de hastes<input id="rodN" type="number" value="4" min="1"></label>
+        <label>Nº de hastes<input id="rodN" type="number" value="4" min="1" max="40"></label>
         <label>Espaçamento (m)<input id="rodS" type="number" value="3" step="0.1"></label>
         <label>R medido (Ω)<input id="rMeasured" type="number" step="0.01"></label>
       </div>
       <label>Fonte de ρ<select id="rhoSource"><option>Valor didático fornecido pelo docente</option><option>Ensaio de resistividade</option><option>Estimativa preliminar</option></select></label>
-      <div class="formula">R ≈ [ρ/(2πL)] · [ln(4L/d) − 1]</div>
+      <label>Origem e condições do ensaio<textarea id="rhoEvidence" rows="2"></textarea></label>
+      <div class="formula">R₁ ≈ [ρ/(2πL)] · [ln(8L/d) − 1]</div>
       <div id="earthResult" class="assist"></div>
     </div>
-    <div class="svgbox"><svg id="earthSvg" viewBox="0 0 900 400"></svg></div>
+    <div>
+      <div class="svgbox"><svg id="earthSvg" viewBox="0 0 900 330" role="img" aria-label="Distribuição calculada de corrente entre as hastes"></svg></div>
+      <details class="topgap"><summary>Hipóteses do modelo e leitura do gráfico</summary>
+      <p>Solo homogêneo e isotrópico, cálculo resistivo em baixa frequência, hastes verticais idênticas em linha com topo na superfície e interligação equipotencial ideal. A resistência própria usa a aproximação de haste delgada. A resistência mútua vem da integração do potencial de fontes lineares uniformes com imagem na superfície do solo.</p>
+      <p>As barras indicam a fração de corrente de cada haste para um potencial comum. O modelo omite a contribuição do condutor enterrado, estratificação, efeitos impulsivos e tensões de passo e toque. A comparação com a medição só é representativa se envolver a mesma configuração de eletrodos e condições de ensaio registradas.</p></details>
+      <figure class="technical"><img src="assets/hastes.webp" alt="Corte de três hastes verticais interligadas, com cotas para comprimento L e espaçamento s"><figcaption>Modelo de hastes em linha. O espaçamento s é medido entre eixos.</figcaption></figure>
+    </div>
   </article>
 </section>
 
@@ -430,7 +485,8 @@
 </main>
 </div>
 
-<footer><img src="assets/senai-hub-logo.webp" alt="SENAI Hub"><div><strong>Laboratório Digital SPDA V2.1</strong><span>Ensino técnico orientado • SPDA • BEP • Aterramento • DPS</span></div></footer>
+<footer><img src="assets/senai-hub-logo.webp" alt="SENAI Hub"><div><strong>Laboratório Digital SPDA · Engenharia</strong><span>Ensino técnico orientado • SPDA • BEP • Aterramento • DPS</span></div></footer>
+<script src="engenharia.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

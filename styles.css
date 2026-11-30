@@ -11,3 +11,24 @@
 @media(max-width:900px){.coef-grid{grid-template-columns:1fr}.span4{grid-column:auto}.sep-flow{display:grid;grid-template-columns:1fr}.sep-flow i{display:none}}
 
 @media print{.top,.warning,aside,footer,.head .btn{display:none!important}.shell{display:block}main{padding:0}.tab{display:none!important}#tab-relatorio{display:block!important}.panel{border:0;padding:0}.printarea{display:block!important}body{background:white}}
+/* Bancada de engenharia */
+:root{--bg:#edf2f7;--ink:#142840;--b:#07568e;--o:#f58220}
+.top{box-shadow:0 4px 20px #0b132b15;border-bottom:2px solid #f58220}
+.progressbox{background:linear-gradient(145deg,#0b132b,#154769)}
+.nav.active{box-shadow:inset 3px 0 #f58220}
+.panel{box-shadow:0 5px 18px #0b132b0a;border-top:2px solid #f5822055}
+.guide{min-height:0}
+.technical{margin:0}
+.technical img{display:block;width:100%;height:auto;border-radius:10px}
+.technical figcaption{color:#405b70;font-size:.86rem;margin-top:.45em}
+.formula{font-size:clamp(1rem,2vw,1.32rem);overflow-wrap:anywhere}
+output.assist{display:block}
+button:focus-visible,summary:focus-visible{outline:3px solid #007baf;outline-offset:3px}
+details summary{cursor:pointer;font-weight:750}
+.engineering-table{width:100%;border-collapse:collapse;margin-top:1rem;font-variant-numeric:tabular-nums}
+.engineering-table th,.engineering-table td{padding:.55em .4em;text-align:left;border-bottom:1px solid var(--line)}
+.engineering-table button{padding:.36em .6em}
+.svgbox svg{display:block;width:100%;height:auto}
+.btn:disabled{cursor:not-allowed;opacity:.55}
+#wennerSeries{overflow-x:auto}
+#sphereSvg{background:#f6f9fc}
