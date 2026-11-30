@@ -1,6 +1,21 @@
-# Laboratório Digital SPDA · Engenharia
+# Laboratório Digital SPDA · SENAI Hub
 
-Laboratório educacional SENAI Hub para SPDA, BEP, aterramento e DPS. Extraia todo o ZIP e abra `index.html` no navegador. O laboratório funciona offline a partir dos arquivos extraídos. Para hospedagem estática, publique a pasta completa, sem comando de build.
+Laboratório educacional para SPDA, BEP, aterramento e DPS. Esta edição usa React e Next.js com exportação estática.
+
+## Abrir offline no Windows
+
+Extraia todo o ZIP em uma pasta. Em um computador com Node.js 20.9 ou superior já instalado, execute `Abrir_Laboratorio_Windows.cmd` e acesse `http://127.0.0.1:4173` no navegador. Mantenha a janela do servidor local aberta enquanto usa o laboratório. O pacote inclui a versão compilada em `out/`. O modo offline dispensa baixar dependências e usa apenas o servidor local. No Linux ou macOS, execute `node scripts/offline.mjs` a partir da pasta extraída.
+
+O domínio e a porta identificam o armazenamento local do navegador. Para fins de histórico, exporte o JSON antes de trocar de computador ou de endereço. Use **Importar JSON** para recuperar os campos e as leituras no novo endereço. Os dados do HTML antigo, caso gravados via `file://`, ficam no armazenamento daquele endereço.
+
+## Desenvolvimento e publicação
+
+- Execute `npm ci` para instalar as dependências e `npm run dev` para desenvolvimento.
+- Execute `npm run build` para regenerar a pasta `out/`. Publique o conteúdo de `out/` como um site estático na raiz do domínio. Na Vercel, use o preset Next.js e o comando de build do projeto.
+- `components/` contém o painel e os componentes React por etapa.
+- `lib/engenharia.mjs` contém as equações independentes de interface.
+- `lib/laboratorio.js` preserva o controlador dos formulários e dos diagramas da versão anterior, montado no ciclo de vida React.
+- `public/assets/` contém marca e diagramas técnicos em WebP.
 
 ## Roteiro de uso
 
