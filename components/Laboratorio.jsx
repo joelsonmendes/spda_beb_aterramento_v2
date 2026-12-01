@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { memo, useEffect, useRef, useState } from 'react';
 import { iniciarLaboratorio } from '../lib/laboratorio';
 import Localizacao from './Localizacao';
@@ -72,6 +73,7 @@ export default function Laboratorio() {
           <div><strong>Laboratório SPDA</strong><span>BEP · Aterramento · DPS</span></div>
         </div>
         <div className="actions">
+          <Link className="btn ghost plan-link" href="/planta">Planta técnica</Link>
           <button type="button" id="save" className="btn ghost">Salvar projeto</button>
           <button type="button" id="importJson" className="btn ghost">Importar JSON</button>
           <input id="projectFile" type="file" accept=".json,application/json" hidden />

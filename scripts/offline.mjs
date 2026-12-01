@@ -11,6 +11,7 @@ if (!existsSync(resolve(root, 'index.html'))) {
 
 const types = {
   '.html': 'text/html; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json',
@@ -28,6 +29,7 @@ const server = createServer((request, response) => {
     response.writeHead(400).end();
     return;
   }
+  if (filename.startsWith(resolve(root) + sep) && !extname(filename) && (!existsSync(filename) || statSync(filename).isDirectory())) filename += '.html';
   if (!filename.startsWith(resolve(root) + sep) || !existsSync(filename) || !statSync(filename).isFile()) {
     response.writeHead(404).end('Arquivo indisponível');
     return;

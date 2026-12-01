@@ -10,7 +10,7 @@ O domínio e a porta identificam o armazenamento local do navegador. Para fins d
 
 ## Desenvolvimento e publicação
 
-- Execute `npm ci` para instalar as dependências e `npm run dev` para desenvolvimento.
+- Com Node.js 22.13 ou superior, execute `npm ci` para instalar as dependências e `npm run dev` para desenvolvimento.
 - Execute `npm run build` para regenerar a pasta `out/`. Publique o conteúdo de `out/` como um site estático na raiz do domínio. Na Vercel, use o preset Next.js e o comando de build do projeto.
 - `components/` contém o painel e os componentes React por etapa.
 - `lib/engenharia.mjs` contém as equações independentes de interface.
@@ -39,3 +39,14 @@ O domínio e a porta identificam o armazenamento local do navegador. Para fins d
 - [Catálogo ABNT](https://www.abntcatalogo.com.br/) · ABNT NBR 5419 partes 1 a 4, edições 2026, versões corrigidas. Consulte a edição aplicável e as condições particulares do projeto.
 - IEEE Std 81-2012, seções 7.2.3 e 7.3.2, como referência das equações Wenner e de haste isolada.
 - As quatro imagens WebP são esquemas técnicos produzidos para este laboratório, sem escala de instalação.
+
+## Planta técnica
+
+Abra **Planta técnica** no cabeçalho. Importe PDF, PNG, JPEG ou WebP e selecione a página, quando aplicável. O PDF é renderizado localmente no navegador. O leitor sugere valores numéricos presentes na camada de texto do PDF. Para imagens ou PDFs escaneados, marque as cotas visualmente.
+
+1. Marque os dois extremos de uma cota conhecida e informe seu comprimento em metros.
+2. Selecione **Conferir outra cota** e repita em um segundo trecho. Compare o desvio mostrado e confirme a escala após conferência.
+3. Trace os vértices do contorno e do anel em sequência. Marque captores, descidas, hastes e BEP. Arraste vértices e componentes para ajustar.
+4. Selecione **Imprimir memorial** para obter o desenho anotado, os quantitativos e as justificativas. O editor mantém o desenho e as marcações durante a sessão da página. Imprima o memorial antes de sair ou trocar a folha.
+
+Os cálculos deste editor são geométricos e em projeção horizontal. As demais análises continuam nas etapas próprias do laboratório.

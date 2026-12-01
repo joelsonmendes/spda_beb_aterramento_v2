@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660">
+<rect width="880" height="660" fill="#f7fafc"/>
+<g fill="none" stroke="#425b72" stroke-width="3">
+<rect x="140" y="130" width="600" height="400"/><path d="M140 430H740 M590 430V530 M140 105V83H740V105 M765 130H789V530H765"/>
+</g>
+<g fill="#142840" font-family="sans-serif" text-anchor="middle"><text x="440" y="71" font-size="22">30 m</text><text x="817" y="337" font-size="22" transform="rotate(90 817 337)">20 m</text><text x="440" y="280" font-size="28">Galpão didático</text><text x="666" y="491" font-size="15">Área técnica</text></g>
+</svg>
