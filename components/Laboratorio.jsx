@@ -82,6 +82,10 @@ export default function Laboratorio() {
           <output id="saveStatus" role="status" />
         </div>
       </header>
+      <aside aria-label="Situação da auditoria técnica" style={{margin:"12px auto",padding:"12px 16px",border:"1px solid #36d4a0",borderRadius:12,background:"#102b2c",color:"#eff7ff",display:"flex",alignItems:"center",gap:12,maxWidth:1140}}>
+        <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="#36d4a0" strokeWidth="3" aria-hidden="true"><path d="M24 3 42 10v13c0 12-10 19-18 22C16 42 6 35 6 23V10Z"/><path d="m15 24 6 6 13-14"/></svg>
+        <div><strong style={{color:"#8df2ce"}}>SENAI HUB TECH TOOLS · CÁLCULOS TESTADOS</strong><br/><small>SPDA-AUD-2026-12-09-01 · Wenner, exposição geométrica, hastes em linha, esfera, separação e estimativa de descidas. Homologação integral pendente.</small><br/><small><a style={{color:"#8df2ce"}} href="https://abntcatalogo.com.br/" target="_blank" rel="noopener noreferrer">ABNT NBR 5419:2026</a> · <a style={{color:"#8df2ce"}} href="https://standards.ieee.org/ieee/81/11218/" target="_blank" rel="noopener noreferrer">IEEE 81-2025</a> · Uso educacional, sem certificação normativa.</small></div>
+      </aside>
       <div className="warning">Uso educacional. Projeto executivo, capacitação presencial obrigatória, inspeção e validação em campo exigem procedimentos próprios.</div>
       <div className="shell">
         <aside>
